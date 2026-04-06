@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Form Section  -->
+
+    <div id="form-sec">
+      <div class="container py-3">
+        <!-- Top Buttons -->
+        <div class="mb-4 d-flex gap-3">
+          <a
+            id="go-login-pg"
+            href="#"
+            class="btn btn-outline-primary flex-fill text-center"
+            >Login</a
+            >
+            <a
+            id="go-create-pg"
+            href="#"
+            class="btn btn-primary flex-fill text-center"
+            >Create Account</a
+            >
+            <a
+              id="go-admin-login-pg"
+              href="#"
+              class="btn btn-outline-primary flex-fill text-center"
+              >Admin Login</a
+            >
+        </div>
+
+        <h3 class="mb-4 text-center">Personal Information</h3>
+        <form>
+          <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-6">
+              <label for="name" class="form-label fw-semibold"
+                >Full Name <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+            <!-- Father Name -->
+            <div class="col-md-6">
+              <label for="fatherName" class="form-label fw-semibold"
+                >Father Name <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="fatherName"
+                placeholder="Enter father's name"
+                required
+              />
+            </div>
+            <!-- Gender -->
+            <div class="col-md-6">
+              <label for="gender" class="form-label fw-semibold"
+                >Select Gender <span class="text-danger">*</span></label
+              >
+              <select class="form-select" id="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <!-- Course -->
+            <div class="col-md-6">
+              <label for="course" class="form-label fw-semibold"
+                >Select Course <span class="text-danger">*</span></label
+              >
+              <select class="form-select" id="course" required>
+                <option value="" disabled selected>Select course</option>
+                <option>Web Development</option>
+                <option>Graphic Design</option>
+                <option>Data Science</option>
+                <option>Cyber Security</option>
+              </select>
+            </div>
+            <!-- CNIC -->
+            <div class="col-md-6">
+              <label for="cnic" class="form-label fw-semibold"
+                >CNIC <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="cnic"
+                placeholder="e.g. 12345-1234567-1"
+                title="CNIC format: 12345-1234567-1"
+                required
+              />
+            </div>
+            <!-- Mobile Number -->
+            <div class="col-md-6">
+              <label for="mobile" class="form-label fw-semibold"
+                >Mobile Number <span class="text-danger">*</span></label
+              >
+              <input
+                type="tel"
+                class="form-control"
+                id="mobile"
+                placeholder="e.g. +92 300 1234567"
+                title="Enter a valid phone number"
+                required
+              />
+            </div>
+            <!-- Email -->
+            <div class="col-md-12">
+              <label for="email" class="form-label fw-semibold"
+                >Email <span class="text-danger">*</span></label
+              >
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                placeholder="your.email@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Login Section  -->
+
+    <div id="login-sec" class="active">
+      <div class="login-child-div">
+        <div class="form-card">
+          <button
+            type="button"
+            onclick="back()"
+            class="close"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <h2>Login Form</h2>
+
+          <form id="login-form">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required />
+
+            <label for="login-pass">Password</label>
+            <input type="password" id="login-pass" required />
+
+            <button type="submit" class="btn btn-primary mt-3">Login</button>
+            <a href="#" id="create-back">Create Account</a>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Account Section  -->
+
+    <div id="create-sec">
+      <div class="create-child-div">
+        <div class="form-card">
+          <button
+            type="button"
+            onclick="back()"
+            class="close"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <h2>Create Account</h2>
+
+          <form id="create-form">
+            <label for="create-name">UserName</label>
+            <input type="text" id="create-name" required />
+
+            <label for="create-email">Email</label>
+            <input type="email" id="create-email" required />
+
+            <label for="create-pass">Password</label>
+            <input type="password" id="create-pass" required />
+
+            <button id="create-btn" type="submit" class="btn btn-primary mt-3">
+              Create Account
+            </button>
+            <a href="#" id="login-back">Already have account!</a>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

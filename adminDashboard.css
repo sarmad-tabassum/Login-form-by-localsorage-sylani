@@ -1,0 +1,128 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 10px;
+  min-height: 100vh;
+}
+
+.main-div {
+  display: flex;
+  justify-content: space-between;
+  background-color: #f5f7fa;
+  align-items: center;
+  height: 80px;
+  /* border: 2px solid orange; */
+}
+
+.dashboard-content {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  /* border: 2px solid red; */
+}
+
+h2 {
+  font-weight: 700;
+  color: #343a40;
+  text-align: center;
+  padding-left: 9px;
+  /* border: 2px solid black; */
+}
+
+#show-admin-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.btn-dashboard {
+  margin: 10px 5px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  border-radius: 50px;
+}
+
+#admin-logout-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+}
+
+#admin-logout-btn:hover {
+  background-color: #c82333;
+}
+
+.admin-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 5px;
+  text-align: center;
+  /* border: 2px solid yellow; */
+}
+
+.admin-info button {
+  margin-left: 8px;
+  padding: 0px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #6c757d;
+  border: none;
+  border-radius: 8px;
+  cursor: default;
+}
+
+.admin-info button span {
+  color: #ffc107;
+}
+
+table {
+  width: 90%;
+  margin: 25px auto;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+th,
+td {
+  text-align: center !important;
+  padding: 12px 15px;
+}
+
+th {
+  background-color: #007bff90;
+  color: white;
+  font-weight: 600;
+  border-bottom: 2px solid #0057b3;
+}
+
+td {
+  border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+select,
+button {
+  padding: 5px 10px;
+  border-radius: 6px !important;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}

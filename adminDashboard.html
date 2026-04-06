@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="adminDashboard.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="main-div">
+      <h2>Admin Dashboard Page</h2>
+
+      <div class="dashboard-content">
+        <p class="admin-info">
+          Admin:
+          <button id="user-btn" disabled>
+            <span id="show-admin-name"></span>
+          </button>
+        </p>
+
+        <!-- <button
+          id="update-admin-pass"
+          class="btn btn-dashboard"
+          data-bs-toggle="modal"
+          data-bs-target="#updateModal"
+        >
+          Update Password
+        </button> -->
+        <button id="admin-logout-btn" class="btn btn-dashboard">Logout</button>
+      </div>
+    </div>
+
+    <table border="2px">
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+
+      <tbody id="show"></tbody>
+    </table>
+
+    <script>
+      let adminStatus = localStorage.getItem("adminLogin");
+
+      if (adminStatus !== "true") {
+        alert("Login First!");
+        window.location.href = "./admin.html";
+      }
+
+      let allUser = JSON.parse(localStorage.getItem("createUser")) || [];
+      let show = document.getElementById("show");
+      for (let i = 0; i < allUser.length; i++) {
+        show.innerHTML += `
+    <tr>
+        <td>${i + 1}</td>
+        <td>${allUser[i].userName}</td>
+        <td>${allUser[i].userEmail}</td>
+        <td>
+            <select onchange="changeStatus(${i}, this.value)">
+                <option value="false" id="pending-${i}">Pending</option>
+                <option value="true" id="approved-${i}">Approved</option>
+            </select>
+        </td>
+        <td>
+            <button onclick='editUser(${i})'>Edit</button>
+            <button onclick='delUser(${i})'>Del</button>
+            <button onclick='saveUser(${i})' style="display:none;" id='save-${i}'>Save</button>
+        </td>    
+    </tr>`;
+      }
+
+      function setDropdown(i, status) {
+        let pendingOpt = document.getElementById(`pending-${i}`);
+        let approvedOpt = document.getElementById(`approved-${i}`);
+
+        if (status == true) {
+          approvedOpt.selected = true;
+        } else {
+          pendingOpt.selected = true;
+        }
+      }
+
+      for (let i = 0; i < allUser.length; i++) {
+        setDropdown(i, allUser[i].userAppStatus);
+      }
+
+      let adminOutBtn = document.getElementById("admin-logout-btn");
+
+      adminOutBtn.addEventListener("click", () => {
+        localStorage.removeItem("adminLogin");
+        localStorage.removeItem("adminName");
+        window.location.href = "./admin.html";
+      });
+
+      let adminName = localStorage.getItem("adminName");
+      let showAdmin = document.getElementById("show-admin-name");
+
+      if (adminName) {
+        showAdmin.innerText = adminName;
+      }
+
+      function changeStatus(index, value) {
+        let allUser = JSON.parse(localStorage.getItem("createUser")) || [];
+        allUser[index].userAppStatus = value == "true";
+        localStorage.setItem("createUser", JSON.stringify(allUser));
+        alert("User Status Updated!");
+        location.reload();
+      }
+
+      function editUser(index) {
+        let row = document.getElementById("show").rows[index];
+
+        let name = row.cells[1].innerText;
+        let email = row.cells[2].innerText;
+
+        row.cells[1].innerHTML = `<input type='text' id='name-${index}' value='${name}'>`;
+        row.cells[2].innerHTML = `<input type='email' id='email-${index}' value='${email}'>`;
+
+        row.cells[4].children[0].style.display = "none";
+        row.cells[4].children[1].style.display = "none";
+
+        document.getElementById(`save-${index}`).style.display = "inline";
+      }
+
+      function saveUser(index) {
+        let allUser = JSON.parse(localStorage.getItem("createUser")) || [];
+
+        let newUser = document.getElementById(`name-${index}`).value;
+        let newEmail = document.getElementById(`email-${index}`).value;
+
+        allUser[index].userName = newUser;
+        allUser[index].userEmail = newEmail;
+
+        localStorage.setItem("createUser", JSON.stringify(allUser));
+
+        alert("User Updated!");
+
+        location.reload();
+      }
+
+      function delUser(index) {
+        let allUser = JSON.parse(localStorage.getItem("createUser")) || [];
+
+        if (confirm("Are you sure?")) {
+          allUser.splice(index, 1);
+
+          localStorage.setItem("createUser", JSON.stringify(allUser));
+
+          alert("User Deleted!");
+
+          location.reload();
+        }
+      }
+    </script>
+  </body>
+</html>
